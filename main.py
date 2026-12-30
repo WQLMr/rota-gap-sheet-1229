@@ -23,9 +23,11 @@ def compose_entry() -> str:
     return "\n".join(FRAGMENTS)
 
 
-# Day 3 stamped text: fragments verified verbatim against the site return.
+# Day 3 stamped text: fragments verified verbatim against the site return,
+# including the on-sale line with the $19 price.
 def guard_entry(candidate: str) -> None:
-    assert len(FRAGMENTS) >= 3, "stamped fragments missing"
+    assert len(FRAGMENTS) == 6, "day-3 stamped fragments missing"
+    assert FRAGMENTS[-1].startswith("On sale:"), "on-sale line missing"
     assert candidate.strip(), "entry must not be blank"
     assert len(candidate) <= ENTRY_CHAR_CAP, "entry must fit the cap"
 
